@@ -572,31 +572,67 @@
 
     .guard-banner strong { color: var(--gold); }
 
-    /* ========== SLIDE 6: DUAL BUYERS & ANNUAL MEMBERSHIP ========== */
+    /* ========== SLIDE 6: DUAL BUYERS & ANNUAL MEMBERSHIP CONCEPT ========== */
     .biz-layout {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      gap: 22px;
+    }
+
+    .buyer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .buyer-mini { display: flex; flex-direction: column; gap: 10px; padding: 26px 28px; }
+    .buyer-mini h3 { font-size: 21px; font-weight: 900; line-height: 1.35; }
+    .buyer-mini p { font-size: 15.5px; color: var(--text-silver); line-height: 1.7; }
+
+    .annual-concept {
+      padding: 24px 28px;
+      border-radius: 18px;
+      background: linear-gradient(95deg, rgba(229, 195, 132, 0.13) 0%, rgba(18, 22, 38, 0.88) 52%, rgba(94, 234, 212, 0.12) 100%);
+      border: 1px solid rgba(229, 195, 132, 0.42);
+    }
+
+    .annual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .annual-head h4 {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .annual-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
 
-    .buyer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .buyer-mini { display: flex; flex-direction: column; gap: 7px; }
-    .buyer-mini h3 { font-size: 18px; font-weight: 900; }
-    .buyer-mini p { font-size: 13.8px; color: var(--text-silver); line-height: 1.55; }
-
-    .tiers-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .tier-box { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .tier-box.featured {
-      background: linear-gradient(155deg, rgba(229, 195, 132, 0.15), rgba(18, 22, 38, 0.90) 68%);
-      border-color: rgba(229, 195, 132, 0.55);
+    .annual-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(6, 7, 13, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.10);
     }
-    .tier-box h4 { font-size: 19px; font-weight: 900; margin: 6px 0 3px; }
-    .tier-box .sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
-    .tier-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--text-silver); }
-    .tier-box ul li::before { content: "✓ "; color: var(--gold); font-weight: 900; }
-    .tier-foot { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: var(--cyan); font-weight: 700; }
+
+    .annual-item strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--text-white);
+      margin-bottom: 5px;
+    }
+
+    .annual-item span {
+      font-size: 13.8px;
+      color: var(--text-silver);
+      line-height: 1.55;
+      display: block;
+    }
 
     /* ========== SLIDE 7: ECOSYSTEM FLYWHEEL ========== */
     .eco-grid {
@@ -1007,12 +1043,12 @@
         </div>
       </section>
 
-      <!-- ==================== SLIDE 6: DUAL BUYERS & ANNUAL MEMBERSHIP ==================== -->
-      <section class="slide" data-time="3:00 – 3:45" data-note="45 秒講清商業模式：雙買單者引擎（高資產子女＋大型醫學中心/頂級機構）搭配三層高階年費分級，告別按時計費勞力競爭，建立高續約經常性收入。">
+      <!-- ==================== SLIDE 6: DUAL BUYERS & ANNUAL MEMBERSHIP CONCEPT ==================== -->
+      <section class="slide" data-time="3:00 – 3:40" data-note="40 秒講清商業邏輯就好：雙買單者引擎（高資產子女＋頂級醫療機構），收費不陷入按時計費價格戰，而是採高階年費會員概念，依對象彈性配置。">
         <div class="s-header">
           <div>
             <div class="kicker">05 // BUSINESS MODEL</div>
-            <h2 class="s-title">商業模式：<span class="hl-gold">B2B2C 雙引擎買單</span> × <span class="hl-cyan">高階會員年費制</span></h2>
+            <h2 class="s-title">商業模式：<span class="hl-gold">B2B2C 雙引擎買單</span> × <span class="hl-cyan">高階年費制概念</span></h2>
           </div>
           <div class="page-tag">06 / 09</div>
         </div>
@@ -1022,63 +1058,40 @@
             <div class="panel gold buyer-mini">
               <span class="pill pill-gold">買單者引擎 1｜C 端高資產子女（服務長輩）</span>
               <h3>買「時間解放 × 跨院安心 × 看得見的進步」</h3>
-              <p>成為外籍看護之上的專業醫療指揮層：用跨院健康總檔、TUG/握力復能曲線與 24/7 專責管家，徹底承接忙碌子女的照護焦慮。</p>
+              <p>成為外籍看護之上的專業醫療指揮層：用跨院健康總檔、TUG／握力復能曲線與 24/7 專責管家，徹底承接忙碌子女的照護焦慮。</p>
             </div>
             <div class="panel cyan buyer-mini">
               <span class="pill pill-cyan">買單者引擎 2｜B 端醫學中心 · 健檢 · 豪宅 · 管顧</span>
               <h3>買「既有硬體升級 × 行政減負 × VIP 變現」</h3>
-              <p>相容醫院既有檢測硬體、免重寫舊系統，直接承接企業委派或聯名導入，將一次性診療／健檢升級為全年高階 VIP 會員方案。</p>
+              <p>相容醫院既有檢測硬體、免重寫舊系統，直接承接企業委派或聯名導入，將一次性診療／健檢升級為全年高階 VIP 照護方案。</p>
             </div>
           </div>
 
-          <div class="tiers-row">
-            <div class="panel tier-box">
-              <div>
-                <span class="pill pill-cyan">TIER 01 // 入口級</span>
-                <h4>尊榮守護級</h4>
-                <div class="sub">健檢後／亞健康高淨值長輩</div>
-                <ul>
-                  <li>跨院總檔＋藥袋／異常 AI 科普衛教</li>
-                  <li>每季生理與肌少／失智風險追蹤</li>
-                  <li>家屬月度健康報告＋就醫綠色通道</li>
-                </ul>
-              </div>
-              <div class="tier-foot">健檢中心／豪宅 VIP 首波轉化入口</div>
+          <div class="annual-concept">
+            <div class="annual-head">
+              <h4>✦ 收費核心概念：私人俱樂部級「高階年費制度」</h4>
+              <span class="pill pill-gold">不打按時計費價格戰</span>
             </div>
-
-            <div class="panel tier-box featured">
-              <div>
-                <span class="pill pill-gold">TIER 02 // 核心主力</span>
-                <h4>家族領航級</h4>
-                <div class="sub">失智、帕金森、中風術後與慢病家庭</div>
-                <ul>
-                  <li>完整包含尊榮守護級權益</li>
-                  <li>高齡科學復能計畫＋每週進度儀表板</li>
-                  <li>24/7 專責護理管家與外籍看護指導</li>
-                </ul>
+            <div class="annual-pillars">
+              <div class="annual-item">
+                <strong>1. 賣「全年守護權」，而非勞力時數</strong>
+                <span>擺脫傳統看護比價競爭，以長期健康管理與醫療綠色通道建立高價值錨點。</span>
               </div>
-              <div class="tier-foot" style="color:var(--gold);">最強剛需、最高續約率的核心年費引擎</div>
-            </div>
-
-            <div class="panel tier-box">
-              <div>
-                <span class="pill pill-gold">TIER 03 // 頂規訂製</span>
-                <h4>黑卡私人訂製級</h4>
-                <div class="sub">超高淨值家族／醫學中心頂規 VIP</div>
-                <ul>
-                  <li>跨專科團隊（護理 × 復能 × 營養）</li>
-                  <li>一對一高隱私到府特護與跨院陪診</li>
-                  <li>跨國病歷整合與居家醫療場域顧問</li>
-                </ul>
+              <div class="annual-item">
+                <strong>2. 依需求彈性分層客製</strong>
+                <span>可依長輩照護強度（基礎追蹤 ➔ 專科復能 ➔ 頂規到府私護）或機構專案彈性配置。</span>
               </div>
-              <div class="tier-foot">拉高品牌天花板與超高客單聯名專案</div>
+              <div class="annual-item">
+                <strong>3. 高轉換成本與穩定續約</strong>
+                <span>長期累積的跨院健康總檔與信任關係，自然帶來高續約率與經常性收入（ARR）。</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="s-footer">
-          <span class="brand-mini">AURA CARE // ANNUAL MEMBERSHIP</span>
-          <span>B 端解決信任與獲客門檻，C 端撐起高毛利年度續約護城河</span>
+          <span class="brand-mini">AURA CARE // BUSINESS MODEL</span>
+          <span>B 端解決信任與獲客門檻，C 端與專案合作撐起高毛利年費護城河</span>
         </div>
       </section>
 
