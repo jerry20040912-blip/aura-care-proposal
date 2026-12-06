@@ -682,7 +682,125 @@
     .moat-title { font-size: 18.5px; font-weight: 900; color: var(--text-white); }
     .moat-desc { font-size: 14.2px; color: var(--text-silver); line-height: 1.6; }
 
-    /* ========== SLIDE 9: CLOSING ========== */
+    /* ========== SLIDE 9: 1M SEED PLAN & 90-DAY MILESTONES ========== */
+    .seed-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .alloc-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .alloc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .alloc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .alloc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .alloc-top .amt {
+      font-family: var(--font-mono), var(--font-sans);
+      color: var(--gold);
+      font-size: 15px;
+    }
+
+    .alloc-bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .alloc-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--grad-lux);
+    }
+
+    .alloc-note {
+      font-size: 12.8px;
+      color: var(--text-silver);
+    }
+
+    .fund-sources {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .mile-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .mile-item {
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(6, 7, 13, 0.58);
+      border-left: 3px solid var(--cyan);
+    }
+
+    .mile-item.gold-l { border-left-color: var(--gold); }
+
+    .mile-item strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--text-white);
+      margin-bottom: 3px;
+    }
+
+    .mile-item span {
+      font-size: 13.5px;
+      color: var(--text-silver);
+      line-height: 1.5;
+      display: block;
+    }
+
+    .mile-foot {
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(229, 195, 132, 0.12);
+      border: 1px solid rgba(229, 195, 132, 0.36);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    /* ========== SLIDE 10: CLOSING ========== */
     .closing-wrap {
       flex: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -777,7 +895,7 @@
             <div class="kicker">01 // MARKET GAP</div>
             <h2 class="s-title">高端照護的雙重斷層：<span class="hl-gold">前端缺連續守護</span> × <span class="hl-cyan">後端陷人工 Key-in</span></h2>
           </div>
-          <div class="page-tag">02 / 09</div>
+          <div class="page-tag">02 / 10</div>
         </div>
 
         <div class="grid-2x2">
@@ -816,7 +934,7 @@
             <div class="kicker">02 // SYSTEM ARCHITECTURE</div>
             <h2 class="s-title">三層核心架構：<span class="hl-cyan">硬體相容 × 非系統化一拍</span> 驅動高階特護</h2>
           </div>
-          <div class="page-tag">03 / 09</div>
+          <div class="page-tag">03 / 10</div>
         </div>
 
         <div class="arch-stack">
@@ -905,7 +1023,7 @@
             <div class="kicker">03 // UNSTRUCTURED-FIRST ADMIN</div>
             <h2 class="s-title">後端行政革新：從「僵化填表」轉向<span class="hl-cyan">「非系統化一拍同步」</span></h2>
           </div>
-          <div class="page-tag">04 / 09</div>
+          <div class="page-tag">04 / 10</div>
         </div>
 
         <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -993,7 +1111,7 @@
             <div class="kicker">04 // ACTIVE HEALTH INTELLIGENCE</div>
             <h2 class="s-title">前端主動價值：<span class="hl-gold">AI 科學衛教</span> × <span class="hl-cyan">跨院總檔與營養建議</span></h2>
           </div>
-          <div class="page-tag">05 / 09</div>
+          <div class="page-tag">05 / 10</div>
         </div>
 
         <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -1050,7 +1168,7 @@
             <div class="kicker">05 // BUSINESS MODEL</div>
             <h2 class="s-title">商業模式：<span class="hl-gold">B2B2C 雙引擎買單</span> × <span class="hl-cyan">高階年費制概念</span></h2>
           </div>
-          <div class="page-tag">06 / 09</div>
+          <div class="page-tag">06 / 10</div>
         </div>
 
         <div class="biz-layout">
@@ -1102,7 +1220,7 @@
             <div class="kicker">06 // STRATEGIC ECOSYSTEM</div>
             <h2 class="s-title">起點資源結盟：<span class="hl-gold">不搶客、只放大的四方共贏飛輪</span></h2>
           </div>
-          <div class="page-tag">07 / 09</div>
+          <div class="page-tag">07 / 10</div>
         </div>
 
         <div class="eco-grid">
@@ -1152,7 +1270,7 @@
             <div class="kicker">07 // MOATS &amp; EXECUTION PATH</div>
             <h2 class="s-title">關鍵壁壘與落地解方：<span class="hl-gold">先回答四個最務實的挑戰</span></h2>
           </div>
-          <div class="page-tag">08 / 09</div>
+          <div class="page-tag">08 / 10</div>
         </div>
 
         <div class="moat-grid">
@@ -1187,8 +1305,87 @@
         </div>
       </section>
 
-      <!-- ==================== SLIDE 9: CLOSING ==================== -->
-      <section class="slide" data-time="4:42 – 5:00" data-note="最後 18 秒穩穩收尾，把這句雙軸金句印在主管腦海裡，從容微笑開放 Q&A！">
+      <!-- ==================== SLIDE 9: 1M SEED INVESTMENT & 90-DAY VALIDATION ==================== -->
+      <section class="slide" data-time="4:15 – 4:45" data-note="講 100 萬投資計畫時態度要務實有底氣：這 100 萬不拿去買昂貴硬體，而是用 90 天完成『系統能跑 × 場域實測降工時 × 首批付費 VIP』三項硬驗證，達標後再撬動下一輪擴張！">
+        <div class="s-header">
+          <div>
+            <div class="kicker">08 // SEED FUNDING &amp; 90-DAY MVP</div>
+            <h2 class="s-title">100 萬啟動資金規劃：<span class="hl-gold">90 天去風險驗證</span>，撬動下一輪投資</h2>
+          </div>
+          <div class="page-tag">09 / 10</div>
+        </div>
+
+        <div class="seed-grid">
+          <!-- Left: 1M Allocation -->
+          <div class="panel gold alloc-card">
+            <div>
+              <span class="pill pill-gold" style="margin-bottom:14px;">NT$ 100 萬種子資金黃金配置（零重資產）</span>
+              <div class="alloc-list">
+                <div class="alloc-row">
+                  <div class="alloc-top"><span>1. 輕量級 MVP 系統開發</span><span class="amt">45%｜45 萬</span></div>
+                  <div class="alloc-bar-bg"><div class="alloc-bar-fill" style="width: 86%;"></div></div>
+                  <div class="alloc-note">非系統化一拍 AI 篩選 ＋ 3 秒醫護複核 ＋ LINE 藥袋科普與月報原型</div>
+                </div>
+                <div class="alloc-row">
+                  <div class="alloc-top"><span>2. 臨床顧問與 1 家場域試點導入</span><span class="amt">25%｜25 萬</span></div>
+                  <div class="alloc-bar-bg"><div class="alloc-bar-fill" style="width: 55%;"></div></div>
+                  <div class="alloc-note">兼任護理長／藥師把關衛教與 SOP，於 1 家合作場域實測 90 天</div>
+                </div>
+                <div class="alloc-row">
+                  <div class="alloc-top"><span>3. 醫療個資合規與資安健檢</span><span class="amt">15%｜15 萬</span></div>
+                  <div class="alloc-bar-bg"><div class="alloc-bar-fill" style="width: 34%;"></div></div>
+                  <div class="alloc-note">特種個資同意書、去識別化加密架構與 AI 衛教免責設計</div>
+                </div>
+                <div class="alloc-row">
+                  <div class="alloc-top"><span>4. VIP 體驗樣本與預備金</span><span class="amt">15%｜15 萬</span></div>
+                  <div class="alloc-bar-bg"><div class="alloc-bar-fill" style="width: 34%;"></div></div>
+                  <div class="alloc-note">頂級家屬報告樣本、B 端提案材料與 3 個月現金緩衝</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fund-sources">
+              <span>多元資金槓桿：</span>
+              <span class="pill pill-cyan">公司內部試點預算</span>
+              <span class="pill pill-gold">經濟部 SBIR / 北市 SITI（免稀釋）</span>
+              <span class="pill pill-cyan">醫療／健檢產業天使</span>
+            </div>
+          </div>
+
+          <!-- Right: 90-Day Milestones -->
+          <div class="panel cyan mile-card">
+            <div>
+              <span class="pill pill-cyan" style="margin-bottom:14px;">90 天交付 3 大硬指標（贏得投資信任）</span>
+              <div class="mile-list">
+                <div class="mile-item">
+                  <strong>指標 01｜技術實測通過（Live Demo）</strong>
+                  <span>手機實拍手寫復健單與跨院藥袋，10 秒內精準篩選數據並輸出副作用與營養衛教。</span>
+                </div>
+                <div class="mile-item gold-l">
+                  <strong>指標 02｜1 家高端場域簽署 MOU 並實測</strong>
+                  <span>實際導入頂級健檢或復能健康館，驗證後端行政 Key-in 工時縮減 60% 以上。</span>
+                </div>
+                <div class="mile-item">
+                  <strong>指標 03｜首批 5–10 組付費高資產家庭</strong>
+                  <span>以創始 VIP 試點驗證真實願付價格（WTP）與續約意願，證明商業閉環成立。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mile-foot">
+              ✦ 90 天達標後，以真實轉換數據撬動下一輪 500 萬～1,000 萬擴張資金
+            </div>
+          </div>
+        </div>
+
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // 1M SEED ROADMAP</span>
+          <span>不畫空泛大餅：用 100 萬做精準去風險驗證，讓每分資金都對齊里程碑</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: CLOSING ==================== -->
+      <section class="slide" data-time="4:45 – 5:00" data-note="最後 15 秒穩穩收尾，把這句雙軸金句印在主管腦海裡，從容微笑開放 Q&A！">
         <div class="closing-wrap">
           <div class="cover-badge">✦ VISION &amp; TAKEAWAY</div>
           <h2 class="closing-quote">
@@ -1206,7 +1403,7 @@
         </div>
         <div class="s-footer">
           <span class="brand-mini">AURA CARE // THANK YOU</span>
-          <span>09 / 09 · 按 S 鍵切換講者備忘錄 · 按 F 鍵全螢幕 · 點右下角可存 16:9 PDF</span>
+          <span>10 / 10 · 按 S 鍵切換講者備忘錄 · 按 F 鍵全螢幕 · 點右下角可存 16:9 PDF</span>
         </div>
       </section>
 
@@ -1222,7 +1419,7 @@
   <!-- Floating Controls -->
   <div class="controls">
     <button class="ctrl-btn" id="btnPrev" type="button">← 上一頁</button>
-    <span class="ctrl-counter" id="counter">1 / 9</span>
+    <span class="ctrl-counter" id="counter">1 / 10</span>
     <button class="ctrl-btn" id="btnNext" type="button">下一頁 →</button>
     <button class="ctrl-btn" id="btnNotes" type="button">講稿 (S)</button>
     <button class="ctrl-btn" id="btnFull" type="button">全螢幕 (F)</button>
