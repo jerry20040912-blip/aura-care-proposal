@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA CARE｜高價值特殊護理系統 概念提案簡報（最終定案版）</title>
+  <style>
+    :root {
+      --bg-void: #06070d;
+      --bg-slide: #090b14;
+      --bg-card: rgba(18, 22, 38, 0.76);
+      --text-white: #f8fafc;
+      --text-silver: #cbd5e1;
+      --text-muted: #8e9bb5;
+      --gold: #e5c384;
+      --cyan: #5eead4;
+      --blue: #60a5fa;
+      --purple: #c084fc;
+      --amber: #fbbf24;
+      --grad-lux: linear-gradient(95deg, #f3dca8 0%, #d8ad63 52%, #5eead4 100%);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-gold: rgba(229, 195, 132, 0.36);
+      --border-cyan: rgba(94, 234, 212, 0.32);
+      --font-sans: "Noto Sans TC", "Source Han Sans TC", "Microsoft JhengHei UI", "PingFang TC", sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-void);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(229, 195, 132, 0.08), transparent 65%),
+        radial-gradient(ellipse 60% 55% at 85% 85%, rgba(94, 234, 212, 0.08), transparent 65%),
+        var(--bg-void);
+    }
+
+    .slide-scaler {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.85);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      padding: 44px 60px 46px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse 65% 55% at 88% 10%, rgba(229, 195, 132, 0.13) 0%, transparent 64%),
+        radial-gradient(ellipse 65% 55% at 10% 92%, rgba(94, 234, 212, 0.11) 0%, transparent 64%),
+        radial-gradient(ellipse 55% 45% at 50% 50%, rgba(22, 27, 48, 0.52) 0%, rgba(7, 9, 16, 0.98) 100%),
+        var(--bg-slide);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.036) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 8%; right: 8%; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(229, 195, 132, 0.65), rgba(94, 234, 212, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    .slide.active { display: flex; }
+    .slide > * { position: relative; z-index: 2; }
+
+    /* Header & Footer */
+    .s-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono), var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 18px; height: 2px;
+      background: var(--grad-lux);
+    }
+
+    .s-title {
+      font-size: 33px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .hl-gold {
+      background: var(--grad-lux);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hl-cyan { color: var(--cyan); }
+
+    .page-tag {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+
+    .s-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .s-footer .brand-mini {
+      font-family: var(--font-mono);
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    /* Reusable Cards & Pills */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+
+    .panel.gold {
+      background: linear-gradient(145deg, rgba(229, 195, 132, 0.11) 0%, rgba(18, 22, 38, 0.86) 100%);
+      border-color: var(--border-gold);
+    }
+
+    .panel.cyan {
+      background: linear-gradient(145deg, rgba(94, 234, 212, 0.10) 0%, rgba(18, 22, 38, 0.86) 100%);
+      border-color: var(--border-cyan);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      width: fit-content;
+    }
+
+    .pill-gold {
+      background: rgba(229, 195, 132, 0.15);
+      border: 1px solid rgba(229, 195, 132, 0.42);
+      color: var(--gold);
+    }
+
+    .pill-cyan {
+      background: rgba(94, 234, 212, 0.12);
+      border: 1px solid rgba(94, 234, 212, 0.36);
+      color: var(--cyan);
+    }
+
+    .pill-amber {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.40);
+      color: var(--amber);
+    }
+
+    /* ========== SLIDE 1: COVER ========== */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 14px;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(229, 195, 132, 0.12);
+      border: 1px solid rgba(229, 195, 132, 0.38);
+      color: var(--gold);
+      font-family: var(--font-mono), var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 22px;
+    }
+
+    .cover-title {
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    .cover-sub {
+      font-size: 20.5px;
+      line-height: 1.65;
+      color: var(--text-silver);
+      max-width: 920px;
+      margin-bottom: 32px;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 12px 14px;
+    }
+
+    .cover-pillar {
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover-pillar .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .cover-pillar .dot.c { background: var(--cyan); }
+
+    /* ========== SLIDE 2: PAIN POINTS ========== */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .pain-card { display: flex; flex-direction: column; gap: 8px; }
+    .pain-num { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.1em; }
+    .pain-title { font-size: 20px; font-weight: 800; color: var(--text-white); }
+    .pain-desc { font-size: 15px; color: var(--text-silver); line-height: 1.62; }
+
+    /* ========== SLIDE 3: 3-LAYER MASTER ARCHITECTURE ========== */
+    .arch-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .arch-layer {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .arch-label {
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .arch-label.gold { background: rgba(229, 195, 132, 0.12); border-color: var(--border-gold); }
+    .arch-label.cyan { background: rgba(94, 234, 212, 0.10); border-color: var(--border-cyan); }
+
+    .arch-label .step {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .arch-label.cyan .step { color: var(--cyan); }
+
+    .arch-label h3 { font-size: 16.5px; font-weight: 900; line-height: 1.3; }
+    .arch-label p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .arch-cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .arch-cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+    .arch-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .arch-box.mid-hub {
+      background: linear-gradient(95deg, rgba(94, 234, 212, 0.13) 0%, rgba(96, 165, 250, 0.11) 50%, rgba(229, 195, 132, 0.15) 100%);
+      border-color: rgba(229, 195, 132, 0.45);
+      padding: 14px 18px;
+    }
+
+    .arch-box h4 { font-size: 15.5px; font-weight: 800; color: var(--text-white); }
+    .arch-box p { font-size: 13px; color: var(--text-silver); line-height: 1.5; }
+
+    .mid-mini {
+      background: rgba(6, 7, 13, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .mid-mini strong { display: block; font-size: 13px; color: var(--cyan); margin-bottom: 2px; }
+    .mid-mini span { font-size: 12px; color: var(--text-silver); line-height: 1.4; display: block; }
+
+    .arch-arrow {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+      margin: -4px 0;
+      padding-left: 190px;
+    }
+
+    /* ========== SLIDE 4: UNSTRUCTURED-FIRST BACKEND ADMIN ========== */
+    .ocr-flow {
+      display: grid;
+      grid-template-columns: 1fr 94px 1.18fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .paper-mock {
+      background: linear-gradient(160deg, rgba(248, 250, 252, 0.96) 0%, rgba(226, 232, 240, 0.92) 100%);
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .paper-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 9px; margin-bottom: 10px;
+      border-bottom: 2px solid #cbd5e1;
+      font-weight: 900; font-size: 14.5px; color: #1e293b;
+    }
+
+    .paper-tag {
+      font-size: 11px; padding: 2px 8px; border-radius: 6px;
+      background: #e2e8f0; color: #475569; font-weight: 700;
+    }
+
+    .paper-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7.5px 8px; border-bottom: 1px dashed #cbd5e1; font-size: 14px;
+    }
+
+    .paper-row .k { color: #475569; font-weight: 700; }
+    .paper-row .hand {
+      font-family: "DFKai-SB", "KaiTi", "Noto Sans TC", sans-serif;
+      font-size: 15.5px; font-weight: 800; color: #1d4ed8;
+    }
+
+    .paper-row.noise { opacity: 0.55; }
+    .paper-row.noise .hand { text-decoration: line-through; color: #64748b; font-size: 13.5px; }
+
+    .paper-row.scan-hl {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1.5px solid #0284c7;
+      border-radius: 8px;
+      margin: 3px -4px;
+      padding: 7.5px 10px;
+    }
+
+    .paper-cam-hint { margin-top: 10px; font-size: 12px; color: #334155; font-weight: 700; }
+
+    .flow-bridge {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+    }
+
+    .flow-circle {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.22), rgba(229, 195, 132, 0.24));
+      border: 1.5px solid var(--cyan);
+      display: grid; place-items: center; font-size: 24px;
+      box-shadow: 0 0 28px rgba(94, 234, 212, 0.28);
+    }
+
+    .flow-label { font-family: var(--font-mono), var(--font-sans); font-size: 11px; font-weight: 700; color: var(--cyan); line-height: 1.45; }
+
+    .ehr-mock {
+      background: linear-gradient(155deg, rgba(16, 20, 36, 0.95), rgba(10, 13, 24, 0.98));
+      border: 1.5px solid rgba(94, 234, 212, 0.36);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+
+    .ehr-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px; margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .ehr-head-title { font-size: 15px; font-weight: 800; }
+    .ehr-status {
+      font-family: var(--font-mono), var(--font-sans); font-size: 11px;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(94, 234, 212, 0.14); color: var(--cyan); font-weight: 700;
+    }
+
+    .ehr-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+
+    .ehr-field {
+      padding: 9px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .ehr-field.warn { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.50); }
+    .ehr-field .fk { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; display: flex; justify-content: space-between; }
+    .ehr-field .fv { font-family: var(--font-mono), var(--font-sans); font-size: 15px; font-weight: 800; }
+    .ehr-field.warn .fv { color: var(--amber); }
+
+    .ehr-sync-bar {
+      padding: 9px 13px; border-radius: 10px;
+      background: linear-gradient(95deg, rgba(94, 234, 212, 0.15), rgba(229, 195, 132, 0.15));
+      border: 1px solid rgba(94, 234, 212, 0.34);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 700;
+    }
+
+    .ocr-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    .ocr-b-item {
+      padding: 12px 15px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 13px; color: var(--text-silver); line-height: 1.5;
+    }
+    .ocr-b-item strong { color: var(--gold); display: block; margin-bottom: 3px; font-size: 14px; }
+
+    /* ========== SLIDE 5: AI ACTIVE EDUCATION & NUTRITION ========== */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .edu-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .edu-trigger {
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(6, 7, 13, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 14px;
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .edu-trigger span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .edu-output {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .edu-item {
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--cyan);
+      font-size: 14px;
+      color: var(--text-silver);
+      line-height: 1.55;
+    }
+
+    .edu-item.gold-l { border-left-color: var(--gold); }
+    .edu-item strong { color: var(--text-white); }
+
+    .guard-banner {
+      margin-top: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: rgba(229, 195, 132, 0.10);
+      border: 1px solid rgba(229, 195, 132, 0.36);
+      font-size: 13.5px;
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .guard-banner strong { color: var(--gold); }
+
+    /* ========== SLIDE 6: DUAL BUYERS & ANNUAL MEMBERSHIP ========== */
+    .biz-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .buyer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .buyer-mini { display: flex; flex-direction: column; gap: 7px; }
+    .buyer-mini h3 { font-size: 18px; font-weight: 900; }
+    .buyer-mini p { font-size: 13.8px; color: var(--text-silver); line-height: 1.55; }
+
+    .tiers-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tier-box { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .tier-box.featured {
+      background: linear-gradient(155deg, rgba(229, 195, 132, 0.15), rgba(18, 22, 38, 0.90) 68%);
+      border-color: rgba(229, 195, 132, 0.55);
+    }
+    .tier-box h4 { font-size: 19px; font-weight: 900; margin: 6px 0 3px; }
+    .tier-box .sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
+    .tier-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--text-silver); }
+    .tier-box ul li::before { content: "✓ "; color: var(--gold); font-weight: 900; }
+    .tier-foot { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: var(--cyan); font-weight: 700; }
+
+    /* ========== SLIDE 7: ECOSYSTEM FLYWHEEL ========== */
+    .eco-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 310px 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .eco-hub {
+      grid-column: 2; grid-row: 1 / span 2; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      border-radius: 22px; padding: 24px 20px;
+      background: linear-gradient(160deg, rgba(229, 195, 132, 0.18), rgba(94, 234, 212, 0.12) 60%, rgba(168, 85, 247, 0.14));
+      border: 1.5px solid rgba(229, 195, 132, 0.55);
+      box-shadow: 0 0 55px rgba(229, 195, 132, 0.14);
+    }
+
+    .eco-hub h3 {
+      font-size: 23px; font-weight: 900; margin: 10px 0 8px;
+      background: var(--grad-lux); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .eco-hub p { font-size: 14px; color: var(--text-silver); line-height: 1.65; }
+
+    .eco-node {
+      height: 100%;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 7px;
+    }
+
+    .eco-node h4 { font-size: 18.5px; font-weight: 800; }
+    .eco-node p { font-size: 14px; color: var(--text-silver); line-height: 1.58; }
+
+    /* ========== SLIDE 8: MOATS, COMPLIANCE & MVP ========== */
+    .moat-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      align-content: center;
+    }
+
+    .moat-card { display: flex; flex-direction: column; gap: 8px; }
+    .moat-q { font-size: 13px; color: var(--gold); font-weight: 800; letter-spacing: 0.03em; }
+    .moat-title { font-size: 18.5px; font-weight: 900; color: var(--text-white); }
+    .moat-desc { font-size: 14.2px; color: var(--text-silver); line-height: 1.6; }
+
+    /* ========== SLIDE 9: CLOSING ========== */
+    .closing-wrap {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 0 36px;
+    }
+
+    .closing-quote {
+      font-size: 38px; font-weight: 900; line-height: 1.44; letter-spacing: 0.03em;
+      max-width: 1000px; margin-bottom: 24px;
+    }
+
+    .closing-sub {
+      font-size: 18px; color: var(--text-silver); max-width: 820px; line-height: 1.7; margin-bottom: 30px;
+    }
+
+    .closing-next { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    /* Controls & Notes */
+    .controls {
+      position: fixed; bottom: 14px; right: 18px; z-index: 100;
+      display: flex; align-items: center; gap: 7px; padding: 7px 12px;
+      border-radius: 999px; background: rgba(10, 12, 22, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px);
+    }
+
+    .ctrl-btn {
+      appearance: none; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05); color: var(--text-white);
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    }
+
+    .ctrl-btn:hover { background: rgba(229, 195, 132, 0.18); border-color: var(--gold); }
+    .ctrl-counter { font-family: var(--font-mono); font-size: 12px; color: var(--gold); padding: 0 5px; font-weight: 700; }
+
+    .notes-bar {
+      position: fixed; left: 18px; bottom: 14px; max-width: 680px; z-index: 95;
+      padding: 13px 17px; border-radius: 14px;
+      background: rgba(10, 12, 22, 0.94); border: 1px solid rgba(229, 195, 132, 0.36);
+      display: none; font-size: 13.5px; line-height: 1.6; color: var(--text-silver);
+    }
+
+    .notes-bar.open { display: block; }
+    .notes-bar strong { color: var(--gold); display: block; margin-bottom: 4px; font-size: 12px; font-family: var(--font-mono), var(--font-sans); }
+
+    body.capture-mode .controls, body.capture-mode .notes-bar { display: none !important; }
+    body.capture-mode .slide-scaler { border-radius: 0; box-shadow: none; border: none; }
+
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      html, body { overflow: visible !important; height: auto !important; background: #090b14 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .controls, .notes-bar { display: none !important; }
+      .deck-viewport { display: block !important; width: auto !important; height: auto !important; }
+      .slide-scaler { transform: none !important; width: 1280px !important; height: auto !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+      .slide { position: relative !important; display: flex !important; page-break-after: always; break-after: page; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-scaler" id="scaler">
+
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide active" data-time="0:00 – 0:20" data-note="開場 20 秒俐落定調：我們鎖定高淨值族群，打造一個『對內相容醫院硬體＋非系統化一拍減負、對外提供主動科學衛教與雙主力特護』的高階年費生態系統。">
+        <div class="cover-wrap">
+          <div class="cover-badge">✦ INTERNAL CONCEPT PROPOSAL // 5-MIN PITCH</div>
+          <h1 class="cover-title">
+            AURA CARE<br />
+            <span class="hl-gold">高價值特殊護理系統</span>
+          </h1>
+          <p class="cover-sub">
+            專為高淨值消費族群打造的<strong>雙軌數據整合 × 醫療級私護生態系</strong>——<br />
+            向下相容醫院專業硬體與非系統化隨手拍，向上整合高齡科學復能、頂級居家私護與主動 AI 科學衛教。
+          </p>
+          <div class="cover-pillars">
+            <div class="cover-pillar"><span class="dot"></span>前端雙主力：高齡科學復能 × 頂級居家私護</div>
+            <div class="cover-pillar"><span class="dot c"></span>數據雙軌：醫院專業硬體相容 × 非系統化一拍篩選</div>
+            <div class="cover-pillar"><span class="dot c"></span>主動賦能：藥袋副作用科普 × 低血壓營養衛教</div>
+            <div class="cover-pillar"><span class="dot"></span>商業模式：B2B2C 生態結盟 × 高階會員年費制</div>
+          </div>
+        </div>
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // CONCEPT DECK</span>
+          <span>企業內部創新提案 · 5 分鐘概念報告（定案版）</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: MARKET PAIN POINTS ==================== -->
+      <section class="slide" data-time="0:20 – 0:55" data-note="35 秒打穿四個真實痛點：院外照護斷鏈、高資產子女焦慮、後端醫護每天被僵化系統 Key-in 榨乾、以及頂級醫院與健檢缺乏 VIP 延伸變現。">
+        <div class="s-header">
+          <div>
+            <div class="kicker">01 // MARKET GAP</div>
+            <h2 class="s-title">高端照護的雙重斷層：<span class="hl-gold">前端缺連續守護</span> × <span class="hl-cyan">後端陷人工 Key-in</span></h2>
+          </div>
+          <div class="page-tag">02 / 09</div>
+        </div>
+
+        <div class="grid-2x2">
+          <div class="panel pain-card">
+            <span class="pain-num">PAIN 01 // 院外臨床斷鏈</span>
+            <h3 class="pain-title">出院與健檢後，照護品質斷崖下滑</h3>
+            <p class="pain-desc">高淨值長輩在醫學中心享有一流診療與精密檢測，但面對失智、帕金森、中風術後，回家只剩零散照護，復能黃金期白白流失。</p>
+          </div>
+          <div class="panel pain-card">
+            <span class="pain-num">PAIN 02 // 高資產家屬焦慮</span>
+            <h3 class="pain-title">子女不缺錢，最缺時間、跨院整合與透明度</h3>
+            <p class="pain-desc">長輩常跨 3 家醫院拿藥，外籍看護看不懂中文藥袋，子女忙於事業、看不到復能進步，突發狀況更不知找誰依靠。</p>
+          </div>
+          <div class="panel pain-card">
+            <span class="pain-num">PAIN 03 // 後端行政過勞</span>
+            <h3 class="pain-title">僵化「系統化填表」綁死第一線專業人力</h3>
+            <p class="pain-desc">傳統系統逼人照表格逐欄 Key-in 大量復健器材與生理紙本紀錄，耗費高薪護理師與復能師工時，還容易手誤漏抄。</p>
+          </div>
+          <div class="panel pain-card">
+            <span class="pain-num">PAIN 04 // 頂級機構變現斷點</span>
+            <h3 class="pain-title">醫院精密硬體與 VIP 客群缺長期延伸</h3>
+            <p class="pain-desc">醫學中心 VIP 門診、頂級健檢與豪宅握有最精準高淨值客群與高階檢測儀器，卻缺少院外高黏著年費照護系統。</p>
+          </div>
+        </div>
+
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // MARKET GAP</span>
+          <span>同時解決「高淨值客戶焦慮」與「醫療後端行政瓶頸」，才是真剛需</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 3-LAYER MASTER ARCHITECTURE ==================== -->
+      <section class="slide" data-time="0:55 – 1:40" data-note="全場核心架構圖！強調我們新創站在『中層整合大腦』：底層雙軌接入（相容醫院硬體＋非系統化一拍），中層 AI 篩選匯成跨院總檔，頂層輸出雙主力特護服務！">
+        <div class="s-header">
+          <div>
+            <div class="kicker">02 // SYSTEM ARCHITECTURE</div>
+            <h2 class="s-title">三層核心架構：<span class="hl-cyan">硬體相容 × 非系統化一拍</span> 驅動高階特護</h2>
+          </div>
+          <div class="page-tag">03 / 09</div>
+        </div>
+
+        <div class="arch-stack">
+          <!-- Top Layer -->
+          <div class="arch-layer">
+            <div class="arch-label gold">
+              <span class="step">LAYER 03 // 頂層服務</span>
+              <h3>高價值特殊護理</h3>
+              <p>高階年費 VIP 體驗交付</p>
+            </div>
+            <div class="arch-cols-2">
+              <div class="arch-box">
+                <h4>主力 A｜高齡科學復能特護</h4>
+                <p>失智、帕金森、中風術後自立賦能；追蹤 <strong>TUG 起走（14.2s→11.4s）</strong>、<strong>握力（18.5→22kg）</strong> 等進步指標。</p>
+              </div>
+              <div class="arch-box">
+                <h4>主力 B｜頂級居家私人護理管家</h4>
+                <p>重症與慢病一對一專責臨床管家、跨院用藥把關、24/7 緊急諮詢與合作醫學中心綠色通道。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-arrow">▲ 自動同步分流與白話轉譯 ▲</div>
+
+          <!-- Middle Layer -->
+          <div class="arch-layer">
+            <div class="arch-label cyan">
+              <span class="step">LAYER 02 // 核心壁壘</span>
+              <h3>AURA 整合中樞</h3>
+              <p>新創自研 AI 數據大腦</p>
+            </div>
+            <div class="arch-box mid-hub">
+              <div class="arch-cols-4">
+                <div class="mid-mini">
+                  <strong>1. AI 去噪篩選</strong>
+                  <span>過濾塗改雜訊，只挑出可用臨床與復能數據</span>
+                </div>
+                <div class="mid-mini">
+                  <strong>2. 跨院健康總檔</strong>
+                  <span>融合多院硬體報告與日常紙本，一鍵歸戶</span>
+                </div>
+                <div class="mid-mini">
+                  <strong>3. 全域同步預警</strong>
+                  <span>免 Key-in 寫入病歷、異常亮燈、跨團隊交班</span>
+                </div>
+                <div class="mid-mini">
+                  <strong>4. 主動科學衛教</strong>
+                  <span>藥袋副作用科普、低血壓成因與營養建議</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-arrow">▲ 雙軌相容接入（零淘汰舊設備 · 零格式束縛） ▲</div>
+
+          <!-- Bottom Layer -->
+          <div class="arch-layer">
+            <div class="arch-label">
+              <span class="step">LAYER 01 // 雙軌接入</span>
+              <h3>專業檢測 × 隨手拍</h3>
+              <p>醫院硬體＋現場／家屬</p>
+            </div>
+            <div class="arch-cols-2">
+              <div class="arch-box">
+                <h4>軌道 A｜相容醫院專業硬體設備</h4>
+                <p>醫院／健檢硬體專心做精準檢測：<strong>InBody 骨骼肌量（SMI）</strong>、<strong>ECG 心電圖</strong>、<strong>HbA1c</strong>、骨密與專業復能器材。</p>
+              </div>
+              <div class="arch-box">
+                <h4>軌道 B｜非系統化隨手拍（全角色通用）</h4>
+                <p>醫護／行政拍復健紙本（<strong>血壓 150/85</strong>、<strong>血氧 93%</strong>）；家屬／外籍看護拍<strong>跨院藥袋</strong>、出院單與居家血壓紙條。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // 3-LAYER ARCHITECTURE</span>
+          <span>醫院硬體專心檢測，我們負責把「硬體＋紙本」無縫整合為高價值照護</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: UNSTRUCTURED-FIRST BACKEND ==================== -->
+      <section class="slide" data-time="1:40 – 2:20" data-note="這頁講透『從系統化轉變為非系統化』的精髓：現場人員不用管系統格式，有塗改、有雜訊也沒關係，一拍下來 AI 自動篩選出可用數據（如血壓 150/85、血氧 93%、TUG 11.4s）同步更新全系統！">
+        <div class="s-header">
+          <div>
+            <div class="kicker">03 // UNSTRUCTURED-FIRST ADMIN</div>
+            <h2 class="s-title">後端行政革新：從「僵化填表」轉向<span class="hl-cyan">「非系統化一拍同步」</span></h2>
+          </div>
+          <div class="page-tag">04 / 09</div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <div class="ocr-flow">
+            <div class="paper-mock">
+              <div class="paper-header">
+                <span>📋 非制式手寫復健／生理紀錄</span>
+                <span class="paper-tag">不限格式 · 隨手拍</span>
+              </div>
+              <div class="paper-row">
+                <span class="k">個案姓名</span>
+                <span class="hand">陳Ｏ明（VIP-018）</span>
+              </div>
+              <div class="paper-row scan-hl">
+                <span class="k">課前血壓 / 血氧</span>
+                <span class="hand">150/85 mmHg · SpO₂ 93%</span>
+              </div>
+              <div class="paper-row">
+                <span class="k">腿部推舉機</span>
+                <span class="hand">35 kg × 12下（3組）</span>
+              </div>
+              <div class="paper-row">
+                <span class="k">TUG / 握力</span>
+                <span class="hand">11.4秒 · 握力 22.0kg</span>
+              </div>
+              <div class="paper-row noise">
+                <span class="k">雜訊／塗改備註</span>
+                <span class="hand">（刪掉重寫）今天天氣冷…</span>
+              </div>
+              <div class="paper-cam-hint">📸 系統遷就人：不需照制式表格填寫，一拍即收</div>
+            </div>
+
+            <div class="flow-bridge">
+              <div class="flow-circle">⚡</div>
+              <div class="flow-label">AI 去雜訊<br />自動篩選可用數據<br />全域同步 ──▶</div>
+            </div>
+
+            <div class="ehr-mock">
+              <div class="ehr-head">
+                <div class="ehr-head-title">💻 個案數位系統（自動篩選＋同步完成）</div>
+                <span class="ehr-status">已綁定：陳Ｏ明</span>
+              </div>
+              <div class="ehr-fields">
+                <div class="ehr-field warn">
+                  <div class="fk"><span>血壓 / 血氧（異常偵測）</span><span style="color:#fbbf24; font-weight:700;">⚠ 偏高/偏低</span></div>
+                  <div class="fv">150/85 · 93%</div>
+                </div>
+                <div class="ehr-field">
+                  <div class="fk"><span>TUG 起走 / 握力</span><span style="color:#5eead4;">▲ 進步趨勢</span></div>
+                  <div class="fv">11.4s · 22.0kg</div>
+                </div>
+                <div class="ehr-field">
+                  <div class="fk"><span>器材：腿部推舉機</span><span>自動結構化</span></div>
+                  <div class="fv">35 kg · 12×3</div>
+                </div>
+                <div class="ehr-field">
+                  <div class="fk"><span>雜訊過濾 ＆ 複核</span><span style="color:#5eead4;">已排除無關字</span></div>
+                  <div class="fv">3 秒目視確認</div>
+                </div>
+              </div>
+              <div class="ehr-sync-bar">
+                <span>✓ 同步更新：個案病歷 × 異常預警 × 交班日誌 × 家屬月報</span>
+                <span style="color:var(--gold); font-family:var(--font-mono);">SYNCED</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ocr-benefits">
+            <div class="ocr-b-item"><strong>1. 不只是 OCR，而是「智慧篩選」</strong>自動剔除塗改與閒聊雜訊，只萃取具臨床與復能價值的有效指標。</div>
+            <div class="ocr-b-item"><strong>2. 行政與醫護徹底免 Key-in</strong>省下大量紙本搬運工時，讓高薪專業人力回到高淨值長輩的深度互動。</div>
+            <div class="ocr-b-item"><strong>3. 零漏抄 × 跨模組一次更新</strong>一拍同時寫入生理曲線、復能進度與家屬儀表板，打通最後一哩數據流。</div>
+          </div>
+        </div>
+
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // UNSTRUCTURED-FIRST</span>
+          <span>讓「系統適應人」而不是「人適應系統」，把後端行政阻力降到趨近於零</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: AI ACTIVE EDUCATION & NUTRITION ==================== -->
+      <section class="slide" data-time="2:20 – 3:00" data-note="這頁讓前端高資產家屬與外籍看護秒心動！展示兩個具體生活情境：拍藥袋自動講功用與副作用（還能翻外語給看護看），測到低血壓自動科普成因並給營養補充與防跌建議！">
+        <div class="s-header">
+          <div>
+            <div class="kicker">04 // ACTIVE HEALTH INTELLIGENCE</div>
+            <h2 class="s-title">前端主動價值：<span class="hl-gold">AI 科學衛教</span> × <span class="hl-cyan">跨院總檔與營養建議</span></h2>
+          </div>
+          <div class="page-tag">05 / 09</div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <div class="edu-grid">
+            <!-- Scenario A: Med Bag -->
+            <div class="panel gold edu-card">
+              <div>
+                <span class="pill pill-gold">情境 A｜跨院藥袋隨手拍（家屬 / 外籍看護）</span>
+                <div class="edu-trigger" style="margin-top:10px;">
+                  📸 拍下不同醫院領回的藥袋
+                  <span>自動歸戶「跨院單一健康總檔」，同步解讀用藥知識</span>
+                </div>
+                <div class="edu-output" style="margin-top:10px;">
+                  <div class="edu-item gold-l"><strong>藥品功用白話說明：</strong>一眼看懂每顆藥針對降壓、抗凝血或帕金森症狀的具體作用。</div>
+                  <div class="edu-item gold-l"><strong>副作用與防跌警示：</strong>主動提醒「服藥後易頭暈、姿態性低血壓、嗜睡」，降低居家意外。</div>
+                  <div class="edu-item gold-l"><strong>跨院重複用藥提醒 ＋ 外語翻譯：</strong>一鍵轉譯給外籍看護，終結「看不懂中文藥袋」盲點。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scenario B: Low BP -->
+            <div class="panel cyan edu-card">
+              <div>
+                <span class="pill pill-cyan">情境 B｜偵測異常生理值（如低血壓 88/56）</span>
+                <div class="edu-trigger" style="margin-top:10px;">
+                  🩺 拍照或硬體回傳：血壓 88 / 56 mmHg（偏低）
+                  <span>不只跳紅黃燈，立刻提供實證科學科普與居家行動指引</span>
+                </div>
+                <div class="edu-output" style="margin-top:10px;">
+                  <div class="edu-item"><strong>低血壓常見原因科普：</strong>解析水分攝取不足、飯後低血壓、降壓藥效偏強或起身過快等成因。</div>
+                  <div class="edu-item"><strong>具體營養與日常建議：</strong>提醒分段補水與適量電解質、少量多餐、補充優質蛋白／維生素 B12 與葉酸。</div>
+                  <div class="edu-item"><strong>防跌守則 ＋ 真人介入：</strong>推送「慢坐 30 秒再起身」提醒；若持續偏低自動通報專責護理師追蹤。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="guard-banner">
+            <div><strong>✦ 醫療合規分界：</strong>AI 僅串接實證醫學／衛福部資料庫提供「科學科普與營養生活提醒」，絕不取代醫師診斷或調藥。</div>
+            <span class="pill pill-amber">臨床決策由真人醫護把關</span>
+          </div>
+        </div>
+
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // ACTIVE HEALTH INTELLIGENCE</span>
+          <span>從「冷冰冰的數字紀錄」升級為「聽得懂、做得到、有溫度的家族健康智庫」</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: DUAL BUYERS & ANNUAL MEMBERSHIP ==================== -->
+      <section class="slide" data-time="3:00 – 3:45" data-note="45 秒講清商業模式：雙買單者引擎（高資產子女＋大型醫學中心/頂級機構）搭配三層高階年費分級，告別按時計費勞力競爭，建立高續約經常性收入。">
+        <div class="s-header">
+          <div>
+            <div class="kicker">05 // BUSINESS MODEL</div>
+            <h2 class="s-title">商業模式：<span class="hl-gold">B2B2C 雙引擎買單</span> × <span class="hl-cyan">高階會員年費制</span></h2>
+          </div>
+          <div class="page-tag">06 / 09</div>
+        </div>
+
+        <div class="biz-layout">
+          <div class="buyer-row">
+            <div class="panel gold buyer-mini">
+              <span class="pill pill-gold">買單者引擎 1｜C 端高資產子女（服務長輩）</span>
+              <h3>買「時間解放 × 跨院安心 × 看得見的進步」</h3>
+              <p>成為外籍看護之上的專業醫療指揮層：用跨院健康總檔、TUG/握力復能曲線與 24/7 專責管家，徹底承接忙碌子女的照護焦慮。</p>
+            </div>
+            <div class="panel cyan buyer-mini">
+              <span class="pill pill-cyan">買單者引擎 2｜B 端醫學中心 · 健檢 · 豪宅 · 管顧</span>
+              <h3>買「既有硬體升級 × 行政減負 × VIP 變現」</h3>
+              <p>相容醫院既有檢測硬體、免重寫舊系統，直接承接企業委派或聯名導入，將一次性診療／健檢升級為全年高階 VIP 會員方案。</p>
+            </div>
+          </div>
+
+          <div class="tiers-row">
+            <div class="panel tier-box">
+              <div>
+                <span class="pill pill-cyan">TIER 01 // 入口級</span>
+                <h4>尊榮守護級</h4>
+                <div class="sub">健檢後／亞健康高淨值長輩</div>
+                <ul>
+                  <li>跨院總檔＋藥袋／異常 AI 科普衛教</li>
+                  <li>每季生理與肌少／失智風險追蹤</li>
+                  <li>家屬月度健康報告＋就醫綠色通道</li>
+                </ul>
+              </div>
+              <div class="tier-foot">健檢中心／豪宅 VIP 首波轉化入口</div>
+            </div>
+
+            <div class="panel tier-box featured">
+              <div>
+                <span class="pill pill-gold">TIER 02 // 核心主力</span>
+                <h4>家族領航級</h4>
+                <div class="sub">失智、帕金森、中風術後與慢病家庭</div>
+                <ul>
+                  <li>完整包含尊榮守護級權益</li>
+                  <li>高齡科學復能計畫＋每週進度儀表板</li>
+                  <li>24/7 專責護理管家與外籍看護指導</li>
+                </ul>
+              </div>
+              <div class="tier-foot" style="color:var(--gold);">最強剛需、最高續約率的核心年費引擎</div>
+            </div>
+
+            <div class="panel tier-box">
+              <div>
+                <span class="pill pill-gold">TIER 03 // 頂規訂製</span>
+                <h4>黑卡私人訂製級</h4>
+                <div class="sub">超高淨值家族／醫學中心頂規 VIP</div>
+                <ul>
+                  <li>跨專科團隊（護理 × 復能 × 營養）</li>
+                  <li>一對一高隱私到府特護與跨院陪診</li>
+                  <li>跨國病歷整合與居家醫療場域顧問</li>
+                </ul>
+              </div>
+              <div class="tier-foot">拉高品牌天花板與超高客單聯名專案</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // ANNUAL MEMBERSHIP</span>
+          <span>B 端解決信任與獲客門檻，C 端撐起高毛利年度續約護城河</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: ECOSYSTEM FLYWHEEL ==================== -->
+      <section class="slide" data-time="3:45 – 4:10" data-note="25 秒快速帶過四方結盟飛輪，特別強調『我們不開診、不搶病人，反而把院外偵測到的風險精準導流回合作醫學中心』，打消通路疑慮！">
+        <div class="s-header">
+          <div>
+            <div class="kicker">06 // STRATEGIC ECOSYSTEM</div>
+            <h2 class="s-title">起點資源結盟：<span class="hl-gold">不搶客、只放大的四方共贏飛輪</span></h2>
+          </div>
+          <div class="page-tag">07 / 09</div>
+        </div>
+
+        <div class="eco-grid">
+          <div class="panel eco-node">
+            <span class="pill pill-gold">盟友 1｜大型醫學中心</span>
+            <h4>硬體精準檢測 × 院外風險回診導流</h4>
+            <p>醫院專注診療與精密儀器檢測，我們承接院外特護並將異常風險精準導回就診，強化 VIP 終身忠誠度。</p>
+          </div>
+
+          <div class="eco-hub">
+            <span class="pill pill-gold">INTEGRATION HUB</span>
+            <h3>AURA CARE<br />新創整合中樞</h3>
+            <p>
+              作為不被單一體制束縛的專案整合者，串聯醫院硬體、非系統化 AI 建檔與高階會員營運，讓各方夥伴零重資產就能推出頂級特護服務。
+            </p>
+          </div>
+
+          <div class="panel eco-node">
+            <span class="pill pill-cyan">盟友 2｜頂級健檢中心</span>
+            <h4>高淨值精準入口 × 檢後長期變現</h4>
+            <p>無縫整合 InBody、心電圖與血檢報告，將一次性健檢升級為「尊榮守護級」高階年費訂閱。</p>
+          </div>
+
+          <div class="panel eco-node">
+            <span class="pill pill-cyan">盟友 3｜豪宅社區物業</span>
+            <h4>私密生活場域 × 稀缺健康溢價</h4>
+            <p>進駐頂級社區提供到府特護與專屬健康管家，替建商與物業打造難以複製的頂級軟實力。</p>
+          </div>
+
+          <div class="panel eco-node">
+            <span class="pill pill-gold">盟友 4｜高階醫管／財富管顧</span>
+            <h4>家族決策圈直連 × 企業專案委派</h4>
+            <p>對接高淨值家族辦公室與醫管顧問網絡，以模組化專案快速導入成為高端客戶標配權益。</p>
+          </div>
+        </div>
+
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // ECOSYSTEM FLYWHEEL</span>
+          <span>不打高價流量廣告戰，借力策略盟友直佔高淨值客群的信任制高點</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: MOATS, COMPLIANCE & MVP ==================== -->
+      <section class="slide" data-time="4:10 – 4:42" data-note="這頁是『防電神盾』！在老闆開口前主動把 4 個最犀利的問題一次答完：免費 AI 取代不了我們、雙軌解開醫院封閉 IT、合規資安雙防火牆、以及最務實的單點 MVP 第一步！">
+        <div class="s-header">
+          <div>
+            <div class="kicker">07 // MOATS &amp; EXECUTION PATH</div>
+            <h2 class="s-title">關鍵壁壘與落地解方：<span class="hl-gold">先回答四個最務實的挑戰</span></h2>
+          </div>
+          <div class="page-tag">08 / 09</div>
+        </div>
+
+        <div class="moat-grid">
+          <div class="panel gold moat-card">
+            <span class="moat-q">Q1｜免費 ChatGPT 也能拍藥袋，憑什麼收高階年費？</span>
+            <h3 class="moat-title">免費 AI 給「單次答案」，我們賣「有人兜底的生態系」</h3>
+            <p class="moat-desc">免費工具斷裂且無人負責；高階年費買的是<strong>跨院數年連續健康總檔</strong> × <strong>真人臨床護理師把關</strong> × <strong>出事直通醫學中心的綠色通道</strong>。</p>
+          </div>
+
+          <div class="panel cyan moat-card">
+            <span class="moat-q">Q2｜大醫院 IT 與硬體極度封閉，新創怎麼接？</span>
+            <h3 class="moat-title">「非系統化拍照」零侵入破局，再漸進深度相容</h3>
+            <p class="moat-desc">初期完全不必等醫院 IT 排程開 API，靠拍照與報告直入立刻落地運作；做出成效與信任後，第二階段再走標準介面串接儀器。</p>
+          </div>
+
+          <div class="panel moat-card">
+            <span class="moat-q">Q3｜醫療誤判責任與政商名流資安隱私怎麼守？</span>
+            <h3 class="moat-title">3 秒醫護複核 × 衛教分界 × 去識別化獨立加密</h3>
+            <p class="moat-desc">所有拍照數據須經醫護目視複核才入庫；AI 只做實證衛教不下診斷；辨識層去名化且不訓練公開模型，嚴守特種個資法規。</p>
+          </div>
+
+          <div class="panel moat-card">
+            <span class="moat-q">Q4｜架構這麼完整，新創第一步（MVP）怎麼切？</span>
+            <h3 class="moat-title">輕資產單點驗證：1 家頂級健檢／復能館試點起步</h3>
+            <p class="moat-desc">先上線<strong>「後端一拍建檔 ＋ 家屬數據月報 ＋ 藥袋科普」</strong>解決現場痛點並驗證 VIP 付費意願，跑通後再模組化承接各大機構委派。</p>
+          </div>
+        </div>
+
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // MOATS &amp; MVP</span>
+          <span>有宏觀生態藍圖，更有務實、合規、零侵入的第一步落地路徑</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: CLOSING ==================== -->
+      <section class="slide" data-time="4:42 – 5:00" data-note="最後 18 秒穩穩收尾，把這句雙軸金句印在主管腦海裡，從容微笑開放 Q&A！">
+        <div class="closing-wrap">
+          <div class="cover-badge">✦ VISION &amp; TAKEAWAY</div>
+          <h2 class="closing-quote">
+            對內，告別僵化 Key-in、放大醫院硬體價值；<br />
+            對外，為高淨值家庭交付最稀缺的<br />
+            <span class="hl-gold">「醫療級安心」與「生命尊嚴」</span>。
+          </h2>
+          <p class="closing-sub">
+            透過 <strong>AURA CARE 高價值特殊護理系統</strong>，我們發揮新創跨域整合優勢，以雙軌接入、AI 主動衛教與 B2B2C 高階年費制，切入最具護城河的銀髮高端市場。
+          </p>
+          <div class="closing-next">
+            <span class="pill pill-gold">感謝聆聽 · 歡迎交流與指教</span>
+            <span class="pill pill-cyan">Q &amp; A DISCUSSION</span>
+          </div>
+        </div>
+        <div class="s-footer">
+          <span class="brand-mini">AURA CARE // THANK YOU</span>
+          <span>09 / 09 · 按 S 鍵切換講者備忘錄 · 按 F 鍵全螢幕 · 點右下角可存 16:9 PDF</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <div class="notes-bar" id="notesBar">
+    <strong id="notesTime">SPEAKER NOTE</strong>
+    <span id="notesText"></span>
+  </div>
+
+  <!-- Floating Controls -->
+  <div class="controls">
+    <button class="ctrl-btn" id="btnPrev" type="button">← 上一頁</button>
+    <span class="ctrl-counter" id="counter">1 / 9</span>
+    <button class="ctrl-btn" id="btnNext" type="button">下一頁 →</button>
+    <button class="ctrl-btn" id="btnNotes" type="button">講稿 (S)</button>
+    <button class="ctrl-btn" id="btnFull" type="button">全螢幕 (F)</button>
+    <button class="ctrl-btn" id="btnPrint" type="button">存 PDF</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const scaler = document.getElementById("scaler");
+      const counter = document.getElementById("counter");
+      const notesBar = document.getElementById("notesBar");
+      const notesTime = document.getElementById("notesTime");
+      const notesText = document.getElementById("notesText");
+
+      const params = new URLSearchParams(window.location.search);
+      const slideParam = parseInt(params.get("slide"), 10);
+      const isCapture = params.get("capture") === "1";
+      if (isCapture) document.body.classList.add("capture-mode");
+
+      let current = (!isNaN(slideParam) && slideParam >= 1 && slideParam <= slides.length) ? slideParam - 1 : 0;
+
+      function fitScale() {
+        if (isCapture) {
+          scaler.style.transform = "scale(1)";
+          return;
+        }
+        const pad = 28;
+        const scale = Math.min((window.innerWidth - pad) / 1280, (window.innerHeight - pad) / 720, 1.35);
+        scaler.style.transform = `scale(${scale})`;
+      }
+
+      function renderSlide() {
+        slides.forEach((s, idx) => s.classList.toggle("active", idx === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        const activeSlide = slides[current];
+        notesTime.textContent = `建議控時 ${activeSlide.dataset.time} ｜ 第 ${current + 1} 頁口說提示`;
+        notesText.textContent = activeSlide.dataset.note || "";
+      }
+
+      function go(delta) {
+        current = Math.max(0, Math.min(slides.length - 1, current + delta));
+        renderSlide();
+      }
+
+      document.getElementById("btnPrev").addEventListener("click", () => go(-1));
+      document.getElementById("btnNext").addEventListener("click", () => go(1));
+      document.getElementById("btnNotes").addEventListener("click", () => notesBar.classList.toggle("open"));
+      document.getElementById("btnPrint").addEventListener("click", () => window.print());
+      document.getElementById("btnFull").addEventListener("click", () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); go(1); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+        else if (e.key.toLowerCase() === "s") notesBar.classList.toggle("open");
+        else if (e.key.toLowerCase() === "f") document.getElementById("btnFull").click();
+      });
+
+      window.addEventListener("resize", fitScale);
+      fitScale();
+      renderSlide();
+    })();
+  </script>
+</body>
+</html>
